@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GoalRush — футбольная арена</title>
+    <meta name="description" content="Выбери топ-клуб с реальным составом, настрой сложность бота и сыграй матч прямо в браузере." />
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
+
+    <!-- Стили (файл должен лежать в папке css) -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#" data-go="home">GOAL<span>RUSH</span></a>
+    <nav>
+      <a href="#" data-go="pick">Играть</a>
+      <a href="#online">Онлайн</a>
+    </nav>
+  </header>
+
+  <!-- ГЛАВНАЯ -->
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="hero-pitch" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Сезон 2025/26 · 10 топ-клубов</p>
+        <h1>Твой клуб.<br /><em>Твой матч.</em></h1>
+        <p class="lead">Мбаппе, Ямаль, Холанд, Салах — выбери команду с реальным составом, настрой соперника-бота и забивай прямо в браузере.</p>
+        <div class="hero-cta">
+          <button class="btn primary" data-go="pick">Начать матч ⚽</button>
+          <a class="btn ghost" href="#online">Играть онлайн</a>
+        </div>
+        <ul class="stats">
+          <li><b>10</b> клубов</li>
+          <li><b>120+</b> игроков</li>
+          <li><b>4</b> уровня бота</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span>01</span><h3>Выбери клуб</h3><p>Смотри состав, номера и рейтинг каждого игрока.</p></div>
+      <div class="step"><span>02</span><h3>Настрой бота</h3><p>Клуб соперника и сложность — от «Новичка» до «Легенды».</p></div>
+      <div class="step"><span>03</span><h3>Выходи на поле</h3><p>Управляй игроком, пасуй, бей и побеждай за 90 минут.</p></div>
+    </div>
+
+    <section id="online" class="online">
+      <div class="online-text">
+        <p class="eyebrow">Онлайн-лига</p>
+        <h2>Играй с реальными людьми</h2>
+        <p>Оставь почту и ник — мы добавим тебя в онлайн-лигу и пришлём приглашение, как только найдём соперника твоего уровня.</p>
+      </div>
+      <form name="online-players" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="onlineForm" class="online-form">
+        <input type="hidden" name="form-name" value="online-players" />
+        <p class="hidden"><label>Не заполняйте: <input name="bot-field" /></label></p>
+        <label>Никнейм<input name="nickname" required maxlength="24" placeholder="Например, ElNino9" /></label>
+        <label>Почта<input type="email" name="email" required placeholder="you@mail.ru" /></label>
+        <label>Любимый клуб<select name="club" id="onlineClub"></select></label>
+        <button class="btn primary" type="submit">Записаться в лигу</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <!-- ШАГ 1: ВЫБОР КЛУБА -->
+  <section id="pick" class="screen">
+    <div class="screen-head">
+      <p class="eyebrow">Шаг 1 из 2</p>
+      <h2>Выбери свою команду</h2>
+    </div>
+    <div class="pick-layout">
+      <div class="club-grid" id="clubGrid"></div>
+      <aside class="roster" id="roster"></aside>
+    </div>
+  </section>
+
+  <!-- ШАГ 2: СОПЕРНИК И СЛОЖНОСТЬ -->
+  <section id="rival" class="screen">
+    <div class="screen-head">
+      <p class="eyebrow">Шаг 2 из 2</p>
+      <h2>Соперник и сложность бота</h2>
+    </div>
+    <div class="vs-banner" id="vsBanner"></div>
+    <h3 class="sub">Сложность</h3>
+    <div class="diff-grid" id="diffGrid"></div>
+    <h3 class="sub">Клуб бота</h3>
+    <div class="club-grid small" id="rivalGrid"></div>
+    <div class="actions">
+      <button class="btn ghost" data-go="pick">← Назад</button>
+      <button class="btn primary" id="startBtn">Выйти на поле</button>
+    </div>
+  </section>
+
+  <!-- МАТЧ -->
+  <section id="match" class="screen">
+    <div class="scoreboard">
+      <div class="sb-team" id="sbHome"></div>
+      <div class="sb-score"><span id="scoreHome">0</span>:<span id="scoreAway">0</span><small id="clock">0'</small></div>
+      <div class="sb-team right" id="sbAway"></div>
+    </div>
+    <div class="pitch-wrap">
+      <canvas id="pitch" width="1000" height="620"></canvas>
+      <div class="overlay" id="overlay"></div>
+    </div>
+    <div class="controls-hint">
+      <span><kbd>WASD</kbd>/<kbd>←↑↓→</kbd> бег</span>
+      <span><kbd>Пробел</kbd> удар</span>
+      <span><kbd>E</kbd> пас</span>
+      <span><kbd>Q</kbd> смена игрока</span>
+      <span><kbd>Esc</kbd> пауза</span>
+    </div>
+    <div class="touch-pad" id="touchPad">
+      <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
+      <div class="touch-btns"><button id="tPass">ПАС</button><button id="tShoot">УДАР</button></div>
+    </div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <div class="modal" id="endModal" hidden>
+    <div class="modal-card">
+      <p class="eyebrow">Финальный свисток</p>
+      <h2 id="endTitle"></h2>
+      <div class="end-score" id="endScore"></div>
+      <ul class="scorers" id="scorers"></ul>
+      <div class="actions">
+        <button class="btn ghost" id="againBtn">Реванш</button>
+        <button class="btn primary" data-go="pick">Другой клуб</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">GoalRush · фанатский футбольный симулятор · имена игроков использованы в развлекательных целях</footer>
+
+  <!-- Подключение скриптов -->
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

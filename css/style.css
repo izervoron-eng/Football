@@ -1,0 +1,360 @@
+:root{
+  --bg:#060b09;
+  --panel:#0e1814;
+  --line:#1f3129;
+  --txt:#e9f5ee;
+  --mut:#8aa79a;
+  --acc:#c6ff3d;
+  --acc2:#19e28a;
+  --gold:#f5c84b;
+  --r:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,#123a26 0,transparent 60%),var(--bg);
+  color:var(--txt);
+  font-family:Manrope,system-ui,sans-serif;
+  min-height:100vh;
+}
+
+h1,h2,h3,.logo,.btn,.sb-score{font-family:"Russo One",sans-serif;font-weight:400}
+
+a{color:inherit;text-decoration:none}
+
+.hidden{display:none}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 5vw;
+  background:rgba(6,11,9,.75);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-size:22px;letter-spacing:1px}
+.logo span{color:var(--acc)}
+.topbar nav{display:flex;gap:24px;font-weight:600;color:var(--mut)}
+.topbar nav a:hover{color:var(--acc)}
+
+/* ---------- SCREENS ---------- */
+.screen{display:none;padding:32px 5vw 60px;animation:fade .45s ease}
+.screen.active{display:block}
+#home{padding:0}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+
+/* ---------- TYPO ---------- */
+.eyebrow{
+  text-transform:uppercase;letter-spacing:3px;
+  font-size:12px;font-weight:800;color:var(--acc);
+  margin-bottom:12px;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  border:0;cursor:pointer;
+  padding:15px 28px;border-radius:999px;
+  font-size:16px;transition:.2s;letter-spacing:.5px;
+}
+.btn.primary{
+  background:var(--acc);color:#0a1406;
+  box-shadow:0 10px 40px -10px var(--acc);
+}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px var(--acc)}
+.btn.primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.ghost{
+  background:transparent;color:var(--txt);
+  border:1px solid var(--line);
+}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:82vh;
+  display:flex;align-items:center;
+  padding:60px 5vw;
+}
+.hero-pitch{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,#0d2e1c 0 80px,#0b2718 80px 160px);
+  mask-image:linear-gradient(100deg,transparent 20%,#000 70%);
+  opacity:.9;
+}
+.hero-pitch::before{
+  content:"";position:absolute;right:12%;top:50%;
+  width:300px;height:300px;margin-top:-150px;
+  border:2px solid rgba(255,255,255,.18);border-radius:50%;
+}
+.hero-pitch::after{
+  content:"";position:absolute;right:calc(12% + 150px);
+  top:0;bottom:0;border-left:2px solid rgba(255,255,255,.18);
+}
+.hero-inner{position:relative;max-width:640px}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:.95;margin-bottom:22px}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;color:transparent;
+}
+.lead{font-size:19px;color:var(--mut);line-height:1.6;margin-bottom:32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{list-style:none;display:flex;gap:36px;margin-top:48px;color:var(--mut)}
+.stats b{display:block;font:32px "Russo One";color:var(--txt)}
+
+/* ---------- STEPS ---------- */
+.steps{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;padding:0 5vw 60px;
+}
+.step{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:28px;
+}
+.step span{font:14px "Russo One";color:var(--acc)}
+.step h3{margin:10px 0 8px;font-size:22px}
+.step p{color:var(--mut)}
+
+/* ---------- ONLINE ---------- */
+.online{
+  margin:0 5vw 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  align-items:center;padding:44px;border-radius:28px;
+  background:linear-gradient(135deg,#123d27,#0a1a12 60%);
+  border:1px solid #255a3d;
+}
+.online h2{font-size:38px;margin-bottom:14px}
+.online-text p:last-child{color:var(--mut);line-height:1.6}
+.online-form{display:grid;gap:14px}
+.online-form label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--mut)}
+
+input,select{
+  background:#07100c;border:1px solid var(--line);
+  color:var(--txt);padding:14px 16px;border-radius:12px;
+  font:inherit;font-size:16px;
+}
+input:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
+
+.form-msg{min-height:22px;color:var(--acc);font-weight:600}
+
+/* ---------- SCREEN HEAD ---------- */
+.screen-head h2{font-size:clamp(30px,4vw,46px);margin-bottom:26px}
+
+/* ---------- PICK LAYOUT ---------- */
+.pick-layout{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.club-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+
+.club{
+  position:relative;cursor:pointer;border-radius:var(--r);
+  padding:20px 18px;background:var(--panel);border:2px solid var(--line);
+  transition:.25s;overflow:hidden;text-align:left;color:var(--txt);font:inherit;
+}
+.club::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(140deg,var(--c1),var(--c2));
+  opacity:.18;transition:.25s;
+}
+.club:hover{transform:translateY(-4px)}
+.club:hover::before{opacity:.32}
+.club.sel{border-color:var(--acc);box-shadow:0 0 0 4px rgba(198,255,61,.15)}
+.club.sel::before{opacity:.45}
+.club.disabled{opacity:.3;pointer-events:none}
+
+.crest{
+  position:relative;width:56px;height:64px;
+  display:grid;place-items:center;
+  font:15px "Russo One";color:var(--ct);
+  background:linear-gradient(160deg,var(--c1) 50%,var(--c2) 50%);
+  clip-path:polygon(50% 0,100% 12%,100% 60%,50% 100%,0 60%,0 12%);
+  margin-bottom:14px;text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.club h3{position:relative;font-size:18px}
+.club small{position:relative;color:var(--mut);display:block;margin-top:4px}
+.ovr{position:absolute;top:16px;right:16px;font:20px "Russo One";color:var(--gold)}
+
+.club-grid.small{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.club-grid.small .club{padding:14px}
+.club-grid.small .crest{width:42px;height:48px;font-size:12px}
+
+/* ---------- ROSTER ---------- */
+.roster{
+  position:sticky;top:90px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:22px;
+  max-height:calc(100vh - 120px);
+  display:flex;flex-direction:column;
+}
+.roster h3{font-size:24px}
+.roster .meta{color:var(--mut);margin:4px 0 16px}
+.roster ul{list-style:none;overflow:auto;flex:1;margin-bottom:16px}
+.roster li{
+  display:grid;grid-template-columns:34px 1fr 36px 34px;gap:8px;
+  align-items:center;padding:9px 6px;
+  border-bottom:1px solid var(--line);font-size:14px;
+}
+.roster li .num{font:14px "Russo One";color:var(--mut)}
+.pos{font-size:11px;font-weight:800;padding:3px 6px;border-radius:6px;text-align:center}
+.pos.GK{background:#f5c84b33;color:var(--gold)}
+.pos.DF{background:#3d8bff33;color:#7fb2ff}
+.pos.MF{background:#19e28a33;color:var(--acc2)}
+.pos.FW{background:#ff4d6d33;color:#ff8aa0}
+.roster li b{text-align:right;color:var(--gold)}
+.roster .empty{color:var(--mut);margin:auto;text-align:center;line-height:1.6}
+
+/* ---------- VS BANNER ---------- */
+.vs-banner{
+  display:flex;align-items:center;justify-content:center;gap:40px;
+  padding:26px;border-radius:var(--r);
+  background:var(--panel);border:1px solid var(--line);
+  margin-bottom:30px;
+}
+.vs-banner .side{text-align:center}
+.vs-banner .side .crest{margin:0 auto 10px;width:70px;height:80px;font-size:18px}
+.vs-banner .vs{font:40px "Russo One";color:var(--acc)}
+
+/* ---------- DIFFICULTY ---------- */
+.sub{font-size:20px;margin:10px 0 14px}
+.diff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:30px}
+.diff{
+  cursor:pointer;text-align:left;padding:18px;border-radius:var(--r);
+  background:var(--panel);border:2px solid var(--line);
+  color:var(--txt);font:inherit;transition:.2s;
+}
+.diff:hover{border-color:#3c5c4d}
+.diff.sel{border-color:var(--acc);background:#14261c}
+.diff h4{font:18px "Russo One"}
+.diff p{color:var(--mut);font-size:14px;margin-top:6px}
+.bars{display:flex;gap:4px;margin-top:12px}
+.bars i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bars i.on{background:var(--acc)}
+
+.actions{display:flex;justify-content:flex-end;gap:12px;margin-top:30px;flex-wrap:wrap}
+
+/* ---------- MATCH ---------- */
+#match{padding-top:20px}
+.scoreboard{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:20px;max-width:1000px;margin:0 auto 14px;
+}
+.sb-team{display:flex;align-items:center;gap:12px;font:20px "Russo One"}
+.sb-team.right{justify-content:flex-end}
+.sb-team .crest{width:40px;height:46px;font-size:11px;margin:0}
+.sb-score{
+  background:#000;border:1px solid var(--line);border-radius:14px;
+  padding:8px 24px;font-size:34px;text-align:center;min-width:150px;
+}
+.sb-score small{display:block;font:600 13px Manrope;color:var(--acc)}
+
+.pitch-wrap{
+  position:relative;max-width:1000px;margin:0 auto;
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 30px 80px -20px #000,0 0 0 1px var(--line);
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+
+.overlay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  pointer-events:none;font:clamp(28px,6vw,72px) "Russo One";
+  text-shadow:0 6px 30px #000;color:#fff;opacity:0;
+  transition:.3s;text-align:center;
+}
+.overlay.show{opacity:1}
+.overlay small{display:block;font:600 18px Manrope;color:var(--acc)}
+
+.controls-hint{
+  display:flex;flex-wrap:wrap;gap:16px;justify-content:center;
+  margin-top:14px;color:var(--mut);font-size:14px;
+}
+kbd{
+  background:#13221b;border:1px solid var(--line);border-bottom-width:3px;
+  padding:2px 7px;border-radius:6px;font-family:inherit;color:var(--txt);
+}
+
+.feed{
+  max-width:1000px;margin:14px auto 0;
+  display:flex;flex-direction:column;gap:6px;
+  max-height:120px;overflow:hidden;
+  color:var(--mut);font-size:14px;
+}
+.feed div b{color:var(--acc)}
+
+/* ---------- TOUCH CONTROLS ---------- */
+.touch-pad{
+  display:none;justify-content:space-between;align-items:center;
+  max-width:1000px;margin:14px auto 0;
+}
+.joy{
+  width:120px;height:120px;border-radius:50%;
+  background:#0e1814;border:2px solid var(--line);
+  position:relative;touch-action:none;
+}
+.knob{
+  position:absolute;left:35px;top:35px;
+  width:50px;height:50px;border-radius:50%;
+  background:var(--acc);opacity:.8;
+}
+.touch-btns{display:flex;gap:12px}
+.touch-btns button{
+  width:78px;height:78px;border-radius:50%;border:0;
+  font:15px "Russo One";background:var(--acc);color:#0a1406;
+}
+.touch-btns button:first-child{background:#2a4a3a;color:var(--txt)}
+
+@media (pointer:coarse){
+  .touch-pad{display:flex}
+  .controls-hint{display:none}
+}
+
+/* ---------- MODAL ---------- */
+.modal{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:20px;
+}
+.modal[hidden]{display:none}
+.modal-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:24px;padding:36px;max-width:480px;width:100%;
+  text-align:center;animation:fade .4s;
+}
+.modal-card h2{font-size:34px}
+.end-score{font:56px "Russo One";margin:14px 0;color:var(--acc)}
+.scorers{list-style:none;color:var(--mut);line-height:1.8;max-height:160px;overflow:auto}
+.modal-card .actions{justify-content:center}
+
+/* ---------- FOOTER ---------- */
+.foot{
+  text-align:center;color:var(--mut);font-size:13px;
+  padding:30px;border-top:1px solid var(--line);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .pick-layout{grid-template-columns:1fr}
+  .roster{position:static;max-height:none}
+  .online{grid-template-columns:1fr;padding:28px}
+  .topbar nav{display:none}
+  .vs-banner{flex-direction:column;gap:16px}
+  .scoreboard{grid-template-columns:1fr;gap:10px;text-align:center}
+  .sb-team,.sb-team.right{justify-content:center}
+  .sb-score{margin:0 auto}
+  .hero{min-height:70vh;padding:40px 5vw}
+  .stats{gap:20px;flex-wrap:wrap}
+}
+
+@media (max-width:600px){
+  .club-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .club-grid.small{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .diff-grid{grid-template-columns:1fr}
+  .actions{justify-content:center}
+  .btn{padding:13px 22px;font-size:15px}
+  .modal-card{padding:24px}
+  .end-score{font-size:42px}
+}{grid-template-columns:1fr}.roster{position:static;max-height:none}.online{padding:26px}.vs-banner{gap:16px}.sb-team span{display:none}}
